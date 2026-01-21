@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title data-en="Expo" data-ar="إكسبو">Expo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Language Button -->
+    <button id="lang-toggle" onclick="toggleLanguage()">AR</button>
+
+    <!-- NAVBAR -->
+    <header class="navbar fade-in">
+        <div class="logo">
+            <span>Hebron Expo</span>
+        </div>
+        <nav>
+            <a href="/" data-en="Home" data-ar="الرئيسية">Home</a>
+            <a href="/about" data-en="About Us" data-ar="عن الإكسبو">About</a>
+            <a href="/events" data-en="Events" data-ar="الفعاليات">Events</a>
+            <a href="/location" data-en="Location" data-ar="الموقع">Location</a>
+            <a href="/contact" data-en="Contact" data-ar="تواصل معنا">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero fade-in">
+        <h1 data-en="Hebron Expo" data-ar="هيبرون اكسبو">
+            Hebron Expo
+        </h1>
+
+        <p data-en="Connecting Business, Industry & Innovation"
+           data-ar="ربط الأعمال والصناعة والابتكار">
+           Connecting Business, Industry & Innovation
+        </p>
+
+        <a href="/events" class="btn"
+           data-en="View Events"
+           data-ar="عرض الفعاليات">
+           View Events
+        </a>
+    </section>
+    <section class="hero-section">
+        <a href="/location" class="hero-btn">Location</a>
+    </section>
+    <!-- ABOUT -->
+    <section class="about-link">
+        <a href="/about" class="about-btn"
+           data-en="About Us"
+           data-ar="عن الإكسبو">
+           About Us
+        </a>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery fade-in">
+        <h2 data-en="From Previous Exhibitions" data-ar="من المعارض السابقة">
+            From Previous Exhibitions
+        </h2>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://cdnuploads.aa.com.tr/uploads/Contents/2024/09/19/thumbs_b_c_a66b876e9d023f7dcebdde91cbab6684.jpg" alt="Expo">
+            </div>
+            <div class="gallery-item">
+                <img src="https://cdnuploads.aa.com.tr/uploads/userFiles/c9f1ae26-3cf3-4ab4-9d72-230dedd01a4c/20240919_2_65583099_104879006.jpg" alt="Expo">
+            </div>
+            <div class="gallery-item">
+                <img src="https://cdnuploads.aa.com.tr/uploads/userFiles/c9f1ae26-3cf3-4ab4-9d72-230dedd01a4c/20240919_2_65583099_104879007.jpg" alt="Expo">
+            </div>
+            <div class="gallery-item">
+                <img src="https://img.cnbce.com/2/740/415/storage/files/images/2024/10/23/tuyap-kitap-fuari-ne-zaman-nerede-yapilacak-pfjw.jpg" alt="Expo">
+            </div>
+        </div>
+    </section>
+<!-- SOCIAL SECTION -->
+<section class="social-section">
+    <h2 data-en="Follow Hebron Expo"
+         data-ar="تابعونا"Follow Hebron Expo></h2>
+
+    <div class="social-icons">
+        <a href="https://www.facebook.com/hebronexpo" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Facebook_logo_%28square%29.png/960px-Facebook_logo_%28square%29.png" alt="Facebook">
+        </a>
+
+        <a href="https://www.instagram.com/hebronexpops" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Instagram_logo_2022.svg/250px-Instagram_logo_2022.svg.png" alt="Instagram">
+        </a> 
+    </div>
+</section>
+
+
+    <!-- FOOTER -->
+    <footer class="fade-in">
+        <p data-en="© 2026 Expo. All rights reserved."
+           data-ar="© 2026 إكسبو. جميع الحقوق محفوظة.">
+           © 2026 Expo. All rights reserved.
+        </p>
+    </footer>
+
+    <!-- LANGUAGE SCRIPT -->
+    <script>
+
+        let currentLang = "en";
+
+function toggleLanguage() {
+    currentLang = currentLang === "en" ? "ar" : "en";
+
+    document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+    });
+
+    document.body.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+    document.getElementById("lang-toggle").textContent =
+        currentLang === "ar" ? "EN" : "AR";
+}
+</script>
+<img
+  src="https://www.hebronexpo.ps/images/logo-white.png"
+  alt="Expo Logo"
+  class="corner-logo">
+</body>
+</html>
