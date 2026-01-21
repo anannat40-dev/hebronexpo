@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact - Expo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- LANGUAGE BUTTON -->
+<button id="lang-toggle" onclick="toggleLanguage()">AR</button>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <span>Hebron Expo</span>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/events">Events</a>
+        <a href="/location">Location</a>
+        <a href="/contact">Contact</a>
+    </nav>
+</header>
+
+<!-- CONTACT -->
+<section class="contact-container">
+
+    <!-- INFO -->
+    <div class="contact-info">
+        <h2>Expo Office</h2>
+        <p><strong>Address:</strong> Expo Center, Hebron</p>
+        <p><strong>Email:</strong> info@hebronexpo.com</p>
+        <p><strong>Phone:</strong> +90 535 680 84 20</p>
+
+        <h3>Working Hours</h3>
+        <p>Sunday – Thursday</p>
+        <p>9:00 AM – 5:00 PM</p>
+    </div>
+
+    <!-- FORM -->
+    <div class="contact-form">
+        <h2>Send a Message</h2>
+
+        <form onsubmit="return false;">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email Address" required>
+            <input type="text" id="subject" placeholder="Subject">
+            <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+
+            <button type="button" class="whatsapp-btn" onclick="sendWhatsApp()">
+                Send via WhatsApp
+            </button>
+        </form>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Expo. All rights reserved.</p>
+</footer>
+
+<img src="https://www.hebronexpo.ps/images/logo-white.png" class="corner-logo">
+
+<!-- LANGUAGE SCRIPT -->
+<script>
+let currentLang = "en";
+function toggleLanguage() {
+    currentLang = currentLang === "en" ? "ar" : "en";
+    document.body.dir = currentLang === "ar" ? "rtl" : "ltr";
+    document.getElementById("lang-toggle").textContent =
+        currentLang === "ar" ? "EN" : "AR";
+}
+</script>
+
+<!-- WHATSAPP SCRIPT (✅ FIXED) -->
+<script>
+function sendWhatsApp() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+        alert("Please fill all required fields");
+        return;
+    }
+
+    const text =
+        'Name: ${name}\n' +
+        'Email: ${email}\n' +
+        'Subject: ${subject}\n' +
+        'Message: ${message}';
+
+    const phone = "905356808420";
+    const url = "https://wa.me/${phone}?text=${encodeURIComponent(text)}";
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>

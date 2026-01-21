@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <title data-en="Register" data-ar="إنشاء حساب">Register</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="login-page">
+
+<!-- زر اللغة -->
+<button id="lang-toggle" class="lang-btn" onclick="toggleLanguage()">AR</button>
+
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <!-- الفورم -->
+    <div class="login-form">
+      <h2 data-en="Create Account" data-ar="إنشاء حساب">Create Account</h2>
+
+      <form action="#" method="post">
+        <input
+          type="text"
+          placeholder="Username"
+          data-en-placeholder="Username"
+          data-ar-placeholder="اسم المستخدم"
+          required
+        >
+
+        <input
+          type="email"
+          placeholder="Email"
+          data-en-placeholder="Email"
+          data-ar-placeholder="البريد الإلكتروني"
+          required
+        >
+
+        <input
+          type="password"
+          placeholder="Password"
+          data-en-placeholder="Password"
+          data-ar-placeholder="كلمة المرور"
+          required
+        >
+
+        <input
+          type="password"
+          placeholder="Confirm Password"
+          data-en-placeholder="Confirm Password"
+          data-ar-placeholder="تأكيد كلمة المرور"
+          required
+        >
+
+        <button type="submit" class="login-btn"
+          data-en="Register"
+          data-ar="إنشاء حساب">
+          Register
+        </button>
+      </form>
+
+      <div class="login-links">
+        <a href="/login"
+           data-en="Already have an account? Login"
+           data-ar="لديك حساب؟ تسجيل الدخول">
+           Already have an account? Login
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- JS الترجمة -->
+<script>
+let currentLang = "en";
+
+function toggleLanguage() {
+  currentLang = currentLang === "en" ? "ar" : "en";
+
+  // النصوص
+  document.querySelectorAll("[data-en]").forEach(el => {
+    el.textContent = el.getAttribute("data-" + currentLang);
+  });
+
+  // placeholders
+  document.querySelectorAll("[data-en-placeholder]").forEach(el => {
+    el.placeholder = el.getAttribute("data-" + currentLang + "-placeholder");
+  });
+
+  // الاتجاه
+  document.documentElement.lang = currentLang;
+  document.body.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+  // زر اللغة
+  document.getElementById("lang-toggle").textContent =
+    currentLang === "ar" ? "EN" : "AR";
+}
+</script>
+
+</body>
+</html>

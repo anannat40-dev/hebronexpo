@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expo | Events</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <button id="lang-toggle" onclick="toggleLanguage()">AR</button>
+    <header class="navbar">
+            <span>Hebron Expo</span>
+        </div>
+        <nav>
+            <a href="/" data-en="Home" data-ar="الرئيسية">Home</a>
+            <a href="/about" data-en="About Us" data-ar="عن الإكسبو">About</a>
+            <a href="/events" data-en="Events" data-ar="الفعاليات">Events</a>
+            <a href="/location" data-en="Location" data-ar="الموقع">Location</a>
+            <a href="/contact" data-en="Contact" data-ar="تواصل معنا">Contact</a>
+        </nav>
+    </header>
+
+<section class="events-hero">
+    <h1 data-en="Upcoming Events" data-ar="الفعاليات القادمة">Upcoming Events</h1>
+    <p data-en="Discover our latest exhibitions & conferences"
+       data-ar="اكتشف آخر معارضنا"></p>
+</section>
+
+<section class="events-card">
+
+    <div class="event-card">
+        <div class="image-wrap">
+            <img src="https://imagizer.imageshack.com/img923/3354/fXyXPV.jpg" alt="Agriculture Expo 2026">
+        </div>
+        <div class="info-box">
+            <h3 data-en="Auto Expo"
+            data-ar="معرض المركبات 2026">
+            </h3>
+            <p><strong>Date:</strong> Apr 4-6 2026</p>
+            <p><strong>Location:</strong> Hebrom Expo</p>
+            <p data-en="Modern and advanced vehicles."
+            data-ar="مركبات حديثة و متطورة">
+        </p>
+        </div>
+    </div>
+
+    <div class="event-card">
+        <div class="image-wrap">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRe2gwYGP1KBfdDnNQ9cGoYW-QkOWCjG2xdN9_I6A4&s=0" alt="Technology & Startups 2026">
+        </div>
+        <div class="info-box">
+            <h3 data-en="Construction Industries Expo 2026"
+        data-ar="معرض الصناعات الانشائية 2026"></h3>
+            <p><strong>Date:</strong> May 2–5, 2026</p>
+            <p><strong>Location:</strong> Hebron Expo</p>
+            <p data-en="Local and international Industries and Innovations."
+               data-ar="صناعات و ابتكارات محلية و عالمية"></p>
+        </div>
+    </div>
+
+</section>
+<!-- Past Events -->
+<section class="events-hero past">
+    <h1 data-en="Past Events" 
+        data-ar="الفعاليات السابقة"></h1>
+    <p data-en="Highlights from our previous exhibitions" 
+data-ar="لقطات من المعارض السابقة"></p>
+</section>
+
+<section class="events-grid">
+
+    <div class="event-card past-event">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBzHzFgWlCIHug2frdUu9g2ZhfiJRMBXapwkd99Lo&s=0" alt="Industry Expo 2024">
+        <div class="event-info">
+            <h3 data-en="Industry Expo 2024"
+        data-ar="معرض الصناعات الانشائية 2021"></h3>
+            <p><strong>Date:</strong> February 10-13, 2021</p>
+            <p><strong>Location:</strong> Hebrom Expo</p>
+            <p data-en="Over 300 companies participated in this successful exhibition"
+            data-ar="شاركت الكثير من الشركات في هذا المعرض الناجح">Over 300 companies participated in this successful exhibition</p>
+        
+        </div>
+    </div>
+
+    <div class="event-card past-event">
+        <img src="https://i.ytimg.com/vi/XZlBZNVRxaI/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAPo8iHhN8gKMNaPM-Z611V2xBXEg"alt="Agriculture Fair 2023">
+        <div class="event-info">
+            <h3 data-en="Agriculture Fair 2023"
+                data-ar="معرض الغذاء 2023"></h3>
+    
+            <p><strong>Date:</strong> June 3-6, 2023</p>
+            <p><strong>Location:</strong> Hebron Expo</p>
+            <p data-en="Focused on sustainable agriculture and food production."
+               data-ar="يركز على الزراعة المستدامة والإنتاج الغذائي"></p>
+   
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    <p
+      data-en="© 2026 Expo. All rights reserved."
+      data-ar="© 2026 إكسبو. جميع الحقوق محفوظة.">
+      © 2026 Expo. All rights reserved.
+    </p>
+</footer>
+<script>
+    let currentLang = "en";
+    
+    function toggleLanguage() {
+        currentLang = currentLang === "en" ? "ar" : "en";
+    
+        document.querySelectorAll("[data-en]").forEach(el => {
+            el.textContent = el.getAttribute(`data-${currentLang}`);
+        });
+    
+        document.body.dir = currentLang === "ar" ? "rtl" : "ltr";
+        document.getElementById("lang-toggle").textContent =
+            currentLang === "ar" ? "EN" : "AR";
+    }
+    </script>
+    <img
+    src="https://www.hebronexpo.ps/images/logo-white.png"
+    alt="Expo Logo"
+    class="corner-logo">
+</body>
+</html>

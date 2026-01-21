@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title data-en="Location" data-ar="الموقع">Location</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- Language Button -->
+<button id="lang-toggle" onclick="toggleLanguage()">AR</button>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">Hebron Expo</div>
+    <nav>
+        <a href="/" data-en="Home" data-ar="الرئيسية">Home</a>
+        <a href="/about" data-en="About Us" data-ar="عن الإكسبو">About</a>
+        <a href="/events" data-en="Events" data-ar="الفعاليات">Events</a>
+        <a href="/location" data-en="Location" data-ar="الموقع">Location</a>
+        <a href="/contact" data-en="Contact" data-ar="تواصل معنا">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <h1 data-en="Our Location" data-ar="موقعنا">Our Location</h1>
+    <p
+      data-en="Visit Hebron Expo at our main exhibition center"
+      data-ar="زوروا معرض الخليل في موقعنا الرئيسي">
+      Visit Hebron Expo at our main exhibition center
+    </p>
+</section>
+<section class="expo-map-wrapper">
+    <h2>Exhibition Map</h2>
+
+    <div class="expo-map-image">
+        <a href="/login">
+            <img 
+              src="https://lh3.googleusercontent.com/pw/AP1GczMFhFQZrwT-fsGpQLLe3iew1Q4f19qZywwK7TB02ZOpF-g9X91Ip6vcR2nMLIEzhvi5tZBtTqJPMtoJs6JH7jJX90gnmMGst4-EfJA6hVC-KeqkLvm6mS0btFU1FWL5m9XjZg_util7WFsasxXSqxs=w659-h527-s-no?authuser=0" 
+              alt="Exhibition Map">
+        </a>
+    </div>
+</section>
+<!-- LOCATION INFO -->
+<section class="location-section">
+    <h2 data-en="Hebron Exhibition Center" data-ar="مركز معارض الخليل">
+        Hebron Exhibition Center
+    </h2>
+
+    <p
+      data-en="Located in the heart of Hebron, our exhibition center hosts international and local events throughout the year."
+      data-ar="يقع مركز المعارض في قلب مدينة الخليل، ويستضيف فعاليات محلية ودولية على مدار العام.">
+      Located in the heart of Hebron, our exhibition center hosts international and local events throughout the year.
+    </p>
+
+    <div class="location-details">
+        <p><strong data-en="Address:" data-ar="العنوان:">Address:</strong> Hebron – Hebron Expo</p>
+        <p><strong data-en="Working Hours:" data-ar="ساعات العمل:">Working Hours:</strong> 9:00 AM – 5:00 PM</p>
+        <p><strong data-en="Days:" data-ar="الأيام:">Days:</strong> Sunday – Thursday</p>
+    </div>
+</section>
+
+<!-- MAP -->
+<section class="map-section">
+    <h2 data-en="Find Us on Map" data-ar="موقعنا على الخريطة">Find Us on Map</h2>
+
+    <iframe
+        src="https://www.google.com/maps?q=Hebron%20Expo%20Center&output=embed"
+        width="100%"
+        height="400"
+        style="border:0; border-radius:16px;"
+        allowfullscreen=""
+        loading="lazy">
+    </iframe>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p data-en="© 2026 Expo. All rights reserved."
+       data-ar="© 2026 إكسبو. جميع الحقوق محفوظة.">
+       © 2026 Expo. All rights reserved.
+    </p>
+</footer>
+
+<!-- LANGUAGE SCRIPT -->
+<script>
+let currentLang = "en";
+
+function toggleLanguage() {
+    currentLang = currentLang === "en" ? "ar" : "en";
+
+    document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+    });
+
+    document.body.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+    document.getElementById("lang-toggle").textContent =
+        currentLang === "ar" ? "EN" : "AR";
+}
+</script>
+<img
+src="https://www.hebronexpo.ps/images/logo-white.png"
+alt="Expo Logo"
+class="corner-logo">
+<script>
+    function openBooth(booth) {
+      alert("You selected booth " + booth);
+    
+      // مثال ربط واتساب
+      // window.open("https://wa.me/905356808420?text=Interested in booth " + booth, "_blank");
+    }
+    </script>
+    <script>
+        document.querySelectorAll(".booth").forEach(booth => {
+          booth.addEventListener("click", () => {
+            alert("Booth " + booth.textContent.trim());
+          });
+        });
+      </script>
+</body>
+</html>

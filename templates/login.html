@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تسجيل الدخول | Hebron Expo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ملف الستايل العام -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-page">
+  <button id="lang-toggle" onclick="toggleLanguage()">AR</button>
+  <div class="login-wrapper">
+    <div class="login-card">
+
+      <!-- الفورم -->
+      <div class="login-form">
+        <h2 data-en="Login" data-ar="تسجيل الدخول">login</h2>
+
+        <form action="index.html" method="get">
+          <input
+  type="text"
+  placeholder="Username"
+  data-en-placeholder="Username"
+  data-ar-placeholder="اسم المستخدم"
+  required
+>
+
+<input
+  type="password"
+  placeholder="password"
+  data-en-placeholder="Password"
+  data-ar-placeholder="كلمة المرور"
+  required
+>
+
+<button type="submit"
+data-en="Login"
+data-ar="تسجيل الدخول">
+ login
+</button>
+        </form>
+
+        <div class="login-links">
+          <a href="/register"
+             class="register-btn"
+             data-en="Create new account"
+             data-ar="إنشاء حساب جديد">
+         Create new account      </a>
+        
+          <a href="#"
+             class="forgot-link"
+             data-en="Forgot password?"
+             data-ar="هل نسيت كلمة المرور؟">
+             Forgot password?
+          </a>
+      </div>
+      <img
+      src="https://www.hebronexpo.ps/images/logo-white.png"
+      alt="Expo Logo"
+      class="corner-logo">
+  <script>
+    let currentLang = "ar";
+    
+    function toggleLanguage() {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+    
+      // النصوص
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+    
+      // placeholders
+      document.querySelectorAll("[data-en-placeholder]").forEach(el => {
+        el.placeholder = el.getAttribute(`data-${currentLang}-placeholder`);
+      });
+    
+      // اتجاه الصفحة
+      document.body.dir = currentLang === "ar" ? "rtl" : "ltr";
+    
+      // نص الزر
+      document.getElementById("lang-toggle").textContent =
+        currentLang === "ar" ? "EN" : "AR";
+    }
+    </script>
+</body>
+</html>
